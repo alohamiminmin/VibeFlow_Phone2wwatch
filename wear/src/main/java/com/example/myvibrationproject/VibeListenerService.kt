@@ -27,14 +27,15 @@ class VibeListenerService : WearableListenerService() {
     }
 
     override fun onMessageReceived(messageEvent: MessageEvent) {
-        Log.d(TAG, "Watch受信: path=${messageEvent.path}")
+        Log.d(TAG, "🔥🔥🔥 Watch受信成功! path=${messageEvent.path} 🔥🔥🔥")
+        val path = messageEvent.path
         when {
-            messageEvent.path == "/vibe/stop" -> {
+            path == "/vibe/stop" -> {
                 handler.removeCallbacksAndMessages(null)
                 vibrator.cancel()
             }
-            messageEvent.path.startsWith("/vibe/") -> {
-                val fullPath = messageEvent.path.removePrefix("/vibe/")
+            path.startsWith("/vibe/") -> {
+                val fullPath = path.removePrefix("/vibe/")
 
                 // delayを抽出
                 val delayMs = if (fullPath.contains("?delay=")) {

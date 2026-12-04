@@ -11,6 +11,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.*
+import kotlinx.coroutines.*
 
 class MainActivity : Activity() {
 
@@ -63,6 +64,29 @@ class MainActivity : Activity() {
             }
         }
         root.addView(permBtn)
+
+        // 【テストボタン】通知なしで強制的にバイブをWatchにテスト送信する
+        root.addView(Button(this).apply {
+            text = "🧪 ウォッチのバイブテスト送信"
+            setTextColor(0xFFFFFFFF.toInt())
+            setBackgroundColor(0xFF673AB7.toInt())
+            setOnClickListener {
+                kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                    try {
+                        android.util.Log.d("VibeFlow", "テストバイブ送信開始")
+                        VibeSender.send(applicationContext, "test", VibePattern.SHORT)
+                        android.util.Log.d("VibeFlow", "テストバイブ送信完了")
+                    } catch (e: Exception) {
+                        android.util.Log.e("VibeFlow", "テスト送信エラー: ${e.message}")
+                    }
+                }
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).also { it.setMargins(0, 8, 0, 8) }
+        })
+
         root.addView(divider())
 
         // アプリ追加ボタン

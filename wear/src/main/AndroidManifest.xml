@@ -20,12 +20,11 @@
         <service
             android:name=".VibeListenerService"
             android:exported="true">
-            <!-- ↓ Wear OS 3以降の正しい書き方 -->
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
                 <data
                     android:host="*"
-                    android:pathPrefix="/vibe/"
+                    android:pathPattern="/vibe/.*"
                     android:scheme="wear" />
             </intent-filter>
         </service>
