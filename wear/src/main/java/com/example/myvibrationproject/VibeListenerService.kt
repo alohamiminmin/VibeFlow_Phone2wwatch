@@ -56,6 +56,7 @@ class VibeListenerService : WearableListenerService() {
     }
 
     private fun triggerVibration(payload: String) {
+        Log.d(TAG, "🔔 triggerVibration 開始: payload=$payload")
         vibrator.cancel()
 
         val effect = when {
@@ -87,7 +88,7 @@ class VibeListenerService : WearableListenerService() {
         }
 
         vibrator.vibrate(effect)
-        Log.d(TAG, "バイブ完了: $payload")
+        Log.d(TAG, "🎉 バイブ完了: $payload")
     }
 
     private fun buildCustomEffect(payload: String): VibrationEffect {

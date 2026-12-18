@@ -44,6 +44,11 @@ class NotificationWatcherService : NotificationListenerService() {
         }
     }
 
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Log.d(TAG, "NotificationWatcherService: onStartCommand (START_STICKY)")
+        return START_STICKY
+    }
+
     override fun onListenerConnected() {
         super.onListenerConnected()
         Log.d(TAG, "NotificationWatcherService: 接続OK")
@@ -64,6 +69,8 @@ class NotificationWatcherService : NotificationListenerService() {
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val pkg = sbn.packageName
         val now = System.currentTimeMillis()
+
+        Log.d(TAG, "🔔 [通知検知] pkg=$pkg title=${sbn.notification.extras.getString(Notification.EXTRA_TITLE)}")
 
         if (pkg == applicationContext.packageName) return
 
